@@ -28,7 +28,7 @@ export function Button({ label, onPress, variant = 'primary', disabled, loading,
   const content = (
     <View style={styles.inner}>
       {loading ? <ActivityIndicator color={variant === 'primary' ? colors.onAccent : colors.accent} /> : icon}
-      <Text variant="subheading" tone={variant === 'primary' ? 'onAccent' : variant === 'danger' ? 'danger' : 'default'}>
+      <Text variant="subheading" center style={{ flexShrink: 1 }} tone={variant === 'primary' ? 'onAccent' : variant === 'danger' ? 'danger' : 'default'}>
         {label}
       </Text>
     </View>

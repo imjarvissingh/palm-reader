@@ -8,6 +8,7 @@ import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import { EmptyState } from '@/components/ui';
 import { AppStateProvider, useApp } from '@/state/AppState';
+import { PlusProvider } from '@/state/Plus';
 import { PalmDraftProvider } from '@/state/palmDraft';
 import { colors, fonts } from '@/theme/tokens';
 
@@ -70,7 +71,7 @@ export default function RootLayout() {
       <AppStateProvider>
         <PalmDraftProvider>
           <StatusBar style="light" />
-          <RootStack />
+          <PlusProvider><RootStack /></PlusProvider>
         </PalmDraftProvider>
       </AppStateProvider>
     </SafeAreaProvider>

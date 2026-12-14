@@ -2,8 +2,11 @@ name: CI
 
 on:
   push:
-    branches: [main, 'claude/**']
+    branches: [main, 'claude/**', 'feature/india-palm-reader']
   pull_request:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -32,3 +35,27 @@ jobs:
       # no patched release yet (see replica/security.md); fail only on critical.
       - name: Audit dependencies (fail on critical)
         run: npm audit --omit=dev --audit-level=critical
+
+  india-android:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/india-palm-reader'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - run: npx expo prebuild --platform android --no-install
+      - name: Compile and assemble an Android debug build
+        working-directory: android
+        run: ./gradlew :app:assembleDebug -PreactNativeArchitectures=arm64-v8a
+      - name: Verify the local Android module was linked
+        run: find modules/lunara-india/android/build -name 'LunaraIndiaModule.class' | grep -q .

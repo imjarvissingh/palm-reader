@@ -50,7 +50,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
     "test": "jest",
-    "test:ci": "jest --ci --coverage=false",
+    "test:ci": "node --test server/play.checks.mjs && jest --ci --coverage=false",
     "export:check": "expo export --platform android --platform ios --output-dir dist-check",
     "validate": "npm run typecheck && npm run lint && npm test -- --ci"
   },

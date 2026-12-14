@@ -146,7 +146,7 @@ export default function Onboarding() {
         <View style={{ gap: spacing.lg }}>
           <Eyebrow>Your privacy</Eyebrow>
           <Text variant="title">Private by design</Text>
-          <Feature icon="phone-portrait-outline" title="Everything stays on your device" body="Your details, readings and palm photos are stored locally. There is no account and no server." />
+          <Feature icon="phone-portrait-outline" title="Your readings stay local" body="Your details, readings and palm photos are stored locally. Google Play purchases are verified separately." />
           <Feature icon="camera-outline" title="Camera only when you ask" body="We only request camera access when you choose to photograph your palm. Photos are optional." />
           <Feature icon="trash-outline" title="Delete any time" body="Remove a reading, clear your history or erase everything from Settings." />
           <Disclaimer />

@@ -14,6 +14,7 @@ export interface Profile {
 }
 
 export interface Settings {
+  palmLanguage?: 'hi' | 'en';
   dailyReminder: boolean;
   reminderHour: number;
 }
@@ -64,6 +65,7 @@ export function normalizeState(raw: unknown): PersistedState {
     favoriteSigns: Array.isArray(r.favoriteSigns) ? r.favoriteSigns.filter(isZodiacId) : [],
     readings: Array.isArray(r.readings) ? r.readings.filter(isReport).slice(0, MAX_READINGS) : [],
     settings: {
+      ...(r.settings?.palmLanguage === 'hi' ? { palmLanguage: 'hi' as const } : {}),
       dailyReminder: r.settings?.dailyReminder === true,
       reminderHour: typeof hour === 'number' && Number.isInteger(hour) && hour >= 0 && hour <= 23 ? hour : 9,
     },

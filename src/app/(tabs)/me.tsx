@@ -91,7 +91,7 @@ export default function Me() {
       <SectionHeader title="Readings" />
       <Card>
         <ListRow icon="time-outline" title="Reading history" subtitle={`${state.readings.length} saved on this device`} onPress={() => router.push('/history')} />
-        <ListRow icon="sparkles-outline" title="Lunara Plus" subtitle="Everything is free in this version" onPress={() => router.push('/premium')} />
+        <ListRow icon="sparkles-outline" title="Lunara Plus" subtitle="India · ₹4 per month · Plan details" onPress={() => router.push('/premium')} />
       </Card>
 
       <SectionHeader title="Notifications" />
